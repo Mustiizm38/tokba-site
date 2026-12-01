@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuğba 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, #1b2f66 0%, #0c1a45 45%, #060e2b 100%) fixed;
+    color: #eaf0ff;
+    font-family: 'Quicksand', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  .stage {
+    position: relative; z-index: 2;
+    max-width: 640px; margin: 0 auto;
+    padding: 32px 20px 90px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.6rem; color: #cfdcff;
+    margin-bottom: 18px; text-align: center;
+  }
+  .foto {
+    width: 150px; height: 150px; object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(190, 210, 255, .7);
+    box-shadow: 0 0 25px rgba(120, 160, 255, .45);
+    margin-bottom: 22px;
+  }
+  .kart {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(190, 210, 255, .25);
+    border-radius: 20px;
+    padding: 22px 20px;
+    line-height: 1.75; font-size: 1.05rem; font-weight: 500;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .alan { margin-top: 28px; min-height: 64px; display: flex; justify-content: center; align-items: center; }
+  #btn {
+    background: linear-gradient(135deg, #3b63d9, #6f8fff);
+    color: #fff; border: none; border-radius: 999px;
+    padding: 14px 34px; font-size: 1.1rem; font-family: inherit; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(80, 120, 255, .45);
+    cursor: pointer;
+  }
+  #btn:active { transform: scale(.96); }
+  #emoji { font-size: 3rem; animation: pop .5s ease; }
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  .imza {
+    position: fixed; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    font-size: .7rem; color: rgba(220, 230, 255, .55);
+    z-index: 3;
+  }
+  .ucan {
+    position: fixed; bottom: -60px; z-index: 1;
+    pointer-events: none; opacity: 0;
+    animation: yuksel linear forwards;
+  }
+  @keyframes yuksel {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .85; }
+    50%  { transform: translateY(-55vh) translateX(25px) rotate(12deg); }
+    90%  { opacity: .85; }
+    100% { transform: translateY(-115vh) translateX(-20px) rotate(-10deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <h1>Tuğba</h1>
+    <img class="foto" src="foto.jpg" alt="Tuğba">
+    <div class="kart">
+      Senin nasıl biri olduğunu tek bir cümleye sığdırmak zor ama Tuğba, hayatıma girdiğin günden beri her şeye bambaşka bir anlam katan, varlığıyla bile içimi ısıtan çok özel birisin. En sıradan anları bile gülüşünle güzelleştiren, hem en yakın arkadaşım gibi dertleşebildiğim hem de her baktığımda ilk günkü gibi heyecanlandığım o nadir insansın. İnce düşünceli olman, olaylara yaklaşımın, samimiyetin ve en önemlisi yanımda olduğunda bana hissettirdiğin o tarifsiz huzur benim için her şeyden değerli. İyi ki varsın, iyi ki benimlesin; seninle geçirdiğim her an kendimi dünyanın en şanslı insanı gibi hissediyorum.
+    </div>
+    <div class="alan" id="alan">
+      <button id="btn">Bende Seni</button>
+    </div>
+  </div>
+
+  <div class="imza">mustiizm</div>
+
+  <script>
+    var semboller = ['💙', '🦋', '🤍', '🦋', '💙', '🩵'];
+    function ucur() {
+      var e = document.createElement('div');
+      e.className = 'ucan';
+      e.textContent = semboller[Math.floor(Math.random() * semboller.length)];
+      e.style.left = (Math.random() * 92) + 'vw';
+      e.style.fontSize = (16 + Math.random() * 22) + 'px';
+      var sure = 9 + Math.random() * 7;
+      e.style.animationDuration = sure + 's';
+      document.body.appendChild(e);
+      setTimeout(function () { e.remove(); }, sure * 1000 + 200);
+    }
+    setInterval(ucur, 900);
+    for (var i = 0; i < 5; i++) { setTimeout(ucur, i * 400); }
+
+    document.getElementById('btn').addEventListener('click', function () {
+      var alan = document.getElementById('alan');
+      this.remove();
+      var s = document.createElement('span');
+      s.id = 'emoji';
+      s.textContent = '🫶🏻';
+      alan.appendChild(s);
+    });
+  </script>
+</body>
+</html>
